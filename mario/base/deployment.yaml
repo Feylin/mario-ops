@@ -1,0 +1,23 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubemario
+  namespace: kubemario
+  labels:
+    app: kubemario
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubemario
+  template:
+    metadata:
+      labels:
+        app: kubemario
+    spec:
+      containers:
+        - name: mario-container
+          image: nirmalnaveen/supermario
+          ports:
+            - containerPort: 80
